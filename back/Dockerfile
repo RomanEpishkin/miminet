@@ -2,6 +2,7 @@ FROM ubuntu:22.04
 
 RUN apt-get update \
 && apt-get install -y --no-install-recommends \
+    tini \
     curl \
     dnsutils \
     netcat-openbsd \
@@ -41,4 +42,4 @@ ADD ./ENTRYPOINT.sh /app/ENTRYPOINT.sh
 RUN chmod +x ENTRYPOINT.sh
 ADD ./src /app
 
-ENTRYPOINT ["/app/ENTRYPOINT.sh"]
+ENTRYPOINT ["/usr/bin/tini", "--", "/app/ENTRYPOINT.sh"]
